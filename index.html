@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sree Bakes — Coonoor, The Nilgiris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#2F3B2A;
+    --green-mid:#46563D;
+    --cream:#F7F0DF;
+    --cream-soft:#FBF7EC;
+    --gold:#C8932A;
+    --gold-soft:#E3B968;
+    --espresso:#241F18;
+    --blush:#E8C4B8;
+    --line: rgba(36,31,24,0.12);
+    --max: 1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--espresso);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--espresso);
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'Geist Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--green-mid);
+  }
+  .eyebrow.on-dark{color:var(--gold-soft);}
+  .eyebrow.on-blush{color:#8a4a36;}
+
+  /* skip link / focus */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+  .skip-link{
+    position:absolute; left:-9999px; top:0;
+    background:var(--espresso); color:var(--cream); padding:10px 16px; z-index:200;
+  }
+  .skip-link:focus{ left:16px; top:16px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(247,240,223,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+    max-width:var(--max); margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:21px;
+    font-weight:600;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .logo .place{
+    font-family:'Geist Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+  }
+  .nav-links{display:flex; gap:32px; align-items:center;}
+  .nav-links a{
+    font-size:14.5px; font-weight:500; color:var(--green-deep);
+    position:relative; padding:4px 0;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:1.5px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-cta{
+    background:var(--green-deep); color:var(--cream) !important;
+    padding:10px 20px; border-radius:3px; font-size:13.5px; font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .nav-cta:hover{background:var(--espresso);}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:84px 0 96px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 0%, rgba(200,147,42,0.16), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 100%, rgba(47,59,42,0.10), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  .hero-eyebrow-row{
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .hero-eyebrow-row .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  h1.hero-title{
+    font-size:clamp(2.5rem, 4.6vw, 4rem);
+    line-height:1.04;
+    font-weight:600;
+    max-width:11.5ch;
+  }
+  h1.hero-title em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--green-deep);
+  }
+  .hero-sub{
+    margin-top:22px;
+    font-size:17.5px;
+    color:#4A4536;
+    max-width:46ch;
+    line-height:1.7;
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    border-radius:3px;
+    font-size:14.5px; font-weight:600;
+    letter-spacing:0.01em;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn-primary{background:var(--green-deep); color:var(--cream);}
+  .btn-primary:hover{background:var(--espresso); transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--espresso); color:var(--espresso);}
+  .btn-ghost:hover{background:var(--espresso); color:var(--cream);}
+
+  .hero-trust{
+    margin-top:40px;
+    display:flex; gap:28px; flex-wrap:wrap;
+  }
+  .trust-item{display:flex; flex-direction:column; gap:2px;}
+  .trust-item .num{font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--green-deep);}
+  .trust-item .label{font-size:12.5px; color:#6b6555;}
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:6px;
+    overflow:hidden;
+    background:linear-gradient(160deg, var(--blush), var(--gold-soft));
+    box-shadow:0 30px 60px -20px rgba(47,59,42,0.35);
+  }
+  .hero-visual .ph-label{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:8px;
+    text-align:center; padding:30px;
+  }
+  .hero-visual .ph-label .icon{font-size:38px;}
+  .hero-visual .ph-label span{
+    font-family:'Geist Mono', monospace; font-size:11.5px;
+    letter-spacing:0.08em; text-transform:uppercase; color:rgba(36,31,24,0.55);
+  }
+  .hero-visual-badge{
+    position:absolute; bottom:18px; left:18px; right:18px;
+    background:rgba(247,240,223,0.92);
+    backdrop-filter:blur(6px);
+    border-radius:4px; padding:14px 16px;
+    font-size:13px; color:var(--espresso);
+  }
+  .hero-visual-badge b{font-family:'Fraunces',serif; font-weight:600;}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:96px 0;}
+  .section-head{
+    max-width:640px; margin-bottom:56px;
+  }
+  .section-head h2{font-size:clamp(1.9rem, 3vw, 2.6rem); margin-top:14px; line-height:1.12;}
+  .section-head p{margin-top:16px; font-size:16px; color:#534D3D; line-height:1.7;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+
+  /* ---------- THE COUNTER (two-shelf signature section) ---------- */
+  .counter{
+    background:var(--green-deep);
+    color:var(--cream);
+  }
+  .counter .section-head p{color:rgba(247,240,223,0.78);}
+  .counter .section-head h2{color:var(--cream);}
+
+  .shelves{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px;
+    background:rgba(247,240,223,0.16);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .shelf{
+    background:var(--green-deep);
+    padding:44px 40px;
+  }
+  .shelf.natural{background:#34412D;}
+  .shelf.classic{background:#2A3526;}
+  .shelf-head{
+    display:flex; align-items:start; justify-content:space-between;
+    margin-bottom:8px;
+    gap:12px;
+  }
+  .shelf-tag{
+    font-family:'Geist Mono', monospace;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    padding:5px 10px; border-radius:20px;
+    border:1px solid rgba(247,240,223,0.3);
+    white-space:nowrap;
+  }
+  .shelf-tag.gold{color:var(--gold-soft); border-color:rgba(227,185,104,0.45);}
+  .shelf-tag.blush{color:var(--blush); border-color:rgba(232,196,184,0.4);}
+  .shelf h3{
+    color:var(--cream);
+    font-size:1.7rem;
+    margin-top:18px;
+  }
+  .shelf-desc{
+    margin-top:10px;
+    font-size:14.5px;
+    color:rgba(247,240,223,0.68);
+    line-height:1.65;
+    max-width:42ch;
+  }
+  .shelf-list{
+    list-style:none; padding:0; margin:28px 0 0;
+    display:flex; flex-direction:column;
+  }
+  .shelf-list li{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    padding:14px 0;
+    border-bottom:1px solid rgba(247,240,223,0.12);
+    font-size:15px;
+  }
+  .shelf-list li:last-child{border-bottom:none;}
+  .shelf-list .item-name{color:var(--cream); font-weight:500;}
+  .shelf-list .item-note{
+    font-family:'Geist Mono', monospace;
+    font-size:11.5px;
+    color:rgba(247,240,223,0.5);
+    white-space:nowrap;
+  }
+
+  /* ---------- WHY / STORY ---------- */
+  .story{
+    background:var(--cream-soft);
+  }
+  .story-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:center;
+  }
+  .story-visual{
+    aspect-ratio:1/1;
+    border-radius:6px;
+    background:linear-gradient(155deg, #DDE3D2, var(--cream-soft));
+    border:1px solid var(--line);
+    position:relative; overflow:hidden;
+  }
+  .story-visual .ph-label{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  }
+  .story-visual .ph-label .icon{font-size:34px;}
+  .story-visual .ph-label span{
+    font-family:'Geist Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#8a8470;
+  }
+  .story-copy h2{font-size:clamp(1.9rem,3vw,2.5rem); line-height:1.15;}
+  .story-copy .lede{
+    margin-top:18px; font-size:17px; color:#473F31; line-height:1.75;
+  }
+  .why-grid{
+    margin-top:36px;
+    display:grid; grid-template-columns:1fr 1fr; gap:22px 28px;
+  }
+  .why-item{display:flex; gap:14px;}
+  .why-item .mark{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+    background:var(--blush);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px;
+  }
+  .why-item h4{font-size:15.5px; font-weight:600; font-family:'Inter',sans-serif;}
+  .why-item p{font-size:13.8px; color:#6b6555; margin-top:4px; line-height:1.55;}
+
+  /* ---------- GALLERY STRIP ---------- */
+  .gallery{padding-top:0;}
+  .gallery-strip{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:14px;
+  }
+  .gallery-strip .g-item{
+    aspect-ratio:3/4; border-radius:5px; overflow:hidden;
+    background:linear-gradient(165deg, var(--gold-soft), var(--blush));
+    position:relative;
+  }
+  .gallery-strip .g-item:nth-child(2n){background:linear-gradient(165deg, #C9D4BC, var(--cream-soft));}
+  .gallery-strip .g-item .ph-label{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:22px; opacity:0.6;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--blush);}
+  .t-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .t-card{
+    background:var(--cream-soft);
+    border-radius:6px;
+    padding:30px 28px;
+    border:1px solid rgba(36,31,24,0.06);
+  }
+  .t-card .stars{color:var(--gold); font-size:14px; letter-spacing:2px;}
+  .t-card p.quote{
+    margin-top:16px; font-size:15px; line-height:1.7; color:#3c3729;
+    font-style:italic;
+    font-family:'Fraunces', serif;
+    font-weight:400;
+  }
+  .t-card .who{
+    margin-top:20px; display:flex; align-items:center; gap:10px;
+  }
+  .t-card .avatar{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--gold-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:14px; color:var(--espresso);
+  }
+  .t-card .who .name{font-size:13.5px; font-weight:600;}
+  .t-card .who .loc{font-size:12px; color:#8a8470;}
+
+  /* ---------- ORDER / CONTACT ---------- */
+  .order{
+    background:var(--green-deep);
+    color:var(--cream);
+  }
+  .order-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;
+  }
+  .order .section-head h2{color:var(--cream);}
+  .order .section-head p{color:rgba(247,240,223,0.75);}
+  .order-copy .note-box{
+    margin-top:28px;
+    padding:20px 22px;
+    border:1px solid rgba(247,240,223,0.2);
+    border-radius:6px;
+    background:rgba(247,240,223,0.05);
+  }
+  .order-copy .note-box p{font-size:14px; color:rgba(247,240,223,0.75); line-height:1.65;}
+  .order-copy .note-box b{color:var(--gold-soft); font-family:'Fraunces',serif; font-weight:600;}
+
+  .channels{
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .channel{
+    display:flex; align-items:center; gap:18px;
+    background:rgba(247,240,223,0.06);
+    border:1px solid rgba(247,240,223,0.16);
+    border-radius:6px;
+    padding:20px 22px;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .channel:hover{background:rgba(247,240,223,0.12); border-color:rgba(247,240,223,0.32);}
+  .channel .c-icon{
+    flex:0 0 auto; width:46px; height:46px; border-radius:50%;
+    background:var(--gold); color:var(--espresso);
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; font-weight:600;
+  }
+  .channel .c-body{flex:1; min-width:0;}
+  .channel .c-label{font-family:'Fraunces',serif; font-weight:600; font-size:16px; color:var(--cream);}
+  .channel .c-value{
+    font-family:'Geist Mono', monospace; font-size:13px; color:rgba(247,240,223,0.65); margin-top:3px;
+  }
+  .channel .c-arrow{color:var(--gold-soft); font-size:18px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--espresso);
+    color:rgba(247,240,223,0.6);
+    padding:48px 0 32px;
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:28px;
+    padding-bottom:32px;
+    border-bottom:1px solid rgba(247,240,223,0.12);
+  }
+  .footer-logo{
+    font-family:'Fraunces',serif; font-size:20px; font-weight:600; color:var(--cream);
+  }
+  .footer-logo .place{
+    display:block; font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--gold); margin-top:6px; font-weight:500;
+  }
+  .footer-links{display:flex; gap:40px; flex-wrap:wrap;}
+  .footer-col h5{
+    font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:rgba(247,240,223,0.4); margin-bottom:14px; font-weight:500;
+  }
+  .footer-col a, .footer-col p{
+    display:block; font-size:13.5px; color:rgba(247,240,223,0.7); margin-bottom:9px;
+  }
+  .footer-col a:hover{color:var(--gold-soft);}
+  .footer-bottom{
+    padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:12.5px; color:rgba(247,240,223,0.4);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .hero-visual{aspect-ratio:16/10; order:-1;}
+    .shelves{grid-template-columns:1fr;}
+    .story-grid{grid-template-columns:1fr;}
+    .story-visual{aspect-ratio:16/9;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+    .gallery-strip{grid-template-columns:repeat(3,1fr);}
+    .gallery-strip .g-item:nth-child(4), .gallery-strip .g-item:nth-child(5){display:none;}
+    .t-grid{grid-template-columns:1fr; gap:18px;}
+    .order-grid{grid-template-columns:1fr; gap:40px;}
+    .nav-links{display:none;}
+  }
+  @media (max-width: 560px){
+    section{padding:64px 0;}
+    .hero{padding:48px 0 56px;}
+    .hero-trust{gap:20px;}
+    .why-grid{grid-template-columns:1fr;}
+    .gallery-strip{grid-template-columns:repeat(2,1fr);}
+    .nav{padding:14px 20px;}
+    .shelf{padding:32px 24px;}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="nav">
+    <a href="#main" class="logo">Sree Bakes <span class="place">Coonoor</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#story">Our Story</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#order" class="nav-cta">Order Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-eyebrow-row">
+          <span class="dot"></span>
+          <span class="eyebrow">Baked in Coonoor, The Nilgiris</span>
+        </div>
+        <h1 class="hero-title">Cakes baked the way the hills taught us — <em>slow, real, and without shortcuts.</em></h1>
+        <p class="hero-sub">Every cake leaves our Coonoor kitchen made with pure butter or ghee, and never white sugar in our naturally sweetened range — alongside the Black Forests and chocolate truffles everyone grew up loving. Same care, two kinds of indulgence.</p>
+        <div class="hero-actions">
+          <a href="#order" class="btn btn-primary">Place an Order</a>
+          <a href="#menu" class="btn btn-ghost">See the Menu</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="num">0g</span>
+            <span class="label">white sugar in our<br>natural range</span>
+          </div>
+          <div class="trust-item">
+            <span class="num">100%</span>
+            <span class="label">pure butter<br>or ghee, always</span>
+          </div>
+          <div class="trust-item">
+            <span class="num">12+</span>
+            <span class="label">cake & cookie<br>varieties</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="ph-label">
+          <span class="icon">🍰</span>
+          <span>Photo placeholder — hero cake shot</span>
+        </div>
+        <div class="hero-visual-badge">
+          <b>This week's bake:</b> Date & Ghee Cake, fresh from the Coonoor kitchen.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE COUNTER — signature two-shelf section -->
+  <section class="counter" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow on-dark">The Counter</span>
+        <h2>Two shelves, one kitchen.</h2>
+        <p>Ask for whichever mood you're in — a cake that loves you back, or the classic everyone's expecting at the party. Both come out of the same oven, with the same care.</p>
+      </div>
+
+      <div class="shelves">
+        <div class="shelf natural">
+          <div class="shelf-head">
+            <div>
+              <span class="shelf-tag gold">No White Sugar</span>
+            </div>
+          </div>
+          <h3>Naturally Sweetened</h3>
+          <p class="shelf-desc">Sweetened with jaggery, dates, and honey. Made with pure butter or ghee — nothing refined, nothing artificial.</p>
+          <ul class="shelf-list">
+            <li><span class="item-name">Jaggery Banana Cake</span><span class="item-note">PLACEHOLDER ₹</span></li>
+            <li><span class="item-name">Date & Ghee Cake</span><span class="item-note">PLACEHOLDER ₹</span></li>
+            <li><span class="item-name">Honey Oat Cookies</span><span class="item-note">PLACEHOLDER ₹</span></li>
+            <li><span class="item-name">Ragi & Jaggery Loaf</span><span class="item-note">PLACEHOLDER ₹</span></li>
+            <li><span class="item-name">Carrot Walnut Cake (Jaggery)</span><span class="item-note">PLACEHOLDER ₹</span></li>
+          </ul>
+        </div>
+
+        <div class="shelf classic">
+          <div class="shelf-head">
+            <div>
+              <span class="shelf-tag blush">Everyone's Favourite</span>
+            </div>
+          </div>
+          <h3>Classic Favourites</h3>
+          <p class="shelf-desc">The mainstream cakes you grew up on — made the same careful way, just without the natural-sweetener swap.</p>
+          <ul class="shelf-list">
+            <li><span class="item-name">Black Forest</span><span class="item-note">PLACEHOLDER ₹</span></li>
+            <li><span class="item-name">White Forest</span><span class="item-note">PLACEHOLDER ₹</span></li>
+            <li><span class="item-name">Chocolate Truffle</span><span class="item-note">PLACEHOLDER ₹</span></li>
+            <li><span class="item-name">Red Velvet</span><span class="item-note">PLACEHOLDER ₹</span></li>
+            <li><span class="item-name">Butter Cookies (assorted)</span><span class="item-note">PLACEHOLDER ₹</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-visual">
+        <div class="ph-label">
+          <span class="icon">👩‍🍳</span>
+          <span>Photo placeholder — mom baking</span>
+        </div>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">Our Story</span>
+        <h2>It starts with what doesn't go in.</h2>
+        <p class="lede">Sree Bakes began in a home kitchen in Coonoor, where the cool Nilgiri air has always been kinder to butter than to shortcuts. No white sugar in our natural range, no margarine standing in for ghee, no pre-mixes — just things measured by hand, the way they always have been.</p>
+        <div class="why-grid">
+          <div class="why-item">
+            <div class="mark">🧈</div>
+            <div>
+              <h4>Pure Butter & Ghee</h4>
+              <p>Never margarine or vegetable shortening — in every single bake, natural or classic.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="mark">🌾</div>
+            <div>
+              <h4>Jaggery, Dates & Honey</h4>
+              <p>Our naturally sweetened range skips white sugar entirely, without skipping flavour.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="mark">⛰️</div>
+            <div>
+              <h4>Coonoor Kitchen</h4>
+              <p>Baked at hill-station altitude, in small batches, the way a home oven was always meant to be used.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="mark">📦</div>
+            <div>
+              <h4>Made to Order</h4>
+              <p>Every cake is baked fresh once you order — nothing sits around waiting on a shelf.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">From the Kitchen</span>
+        <h2>A few recent bakes.</h2>
+      </div>
+      <div class="gallery-strip">
+        <div class="g-item"><div class="ph-label">📷</div></div>
+        <div class="g-item"><div class="ph-label">📷</div></div>
+        <div class="g-item"><div class="ph-label">📷</div></div>
+        <div class="g-item"><div class="ph-label">📷</div></div>
+        <div class="g-item"><div class="ph-label">📷</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="reviews">
+    <div class="wrap">
+      <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+        <span class="eyebrow on-blush">Word of Mouth</span>
+        <h2>What the neighbourhood says.</h2>
+      </div>
+      <div class="t-grid">
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">PLACEHOLDER — drop in a real customer quote here once you have one. Keep it short and specific.</p>
+          <div class="who">
+            <div class="avatar">PH</div>
+            <div>
+              <div class="name">Placeholder Name</div>
+              <div class="loc">Coonoor</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">PLACEHOLDER — drop in a real customer quote here once you have one. Keep it short and specific.</p>
+          <div class="who">
+            <div class="avatar">PH</div>
+            <div>
+              <div class="name">Placeholder Name</div>
+              <div class="loc">Ooty</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">PLACEHOLDER — drop in a real customer quote here once you have one. Keep it short and specific.</p>
+          <div class="who">
+            <div class="avatar">PH</div>
+            <div>
+              <div class="name">Placeholder Name</div>
+              <div class="loc">Coimbatore</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="order" id="order">
+    <div class="wrap order-grid">
+      <div class="order-copy">
+        <span class="eyebrow on-dark">Order</span>
+        <h2 style="margin-top:14px; font-size:clamp(1.9rem,3vw,2.5rem);">Tell us what you're celebrating.</h2>
+        <p style="margin-top:16px; font-size:16px; color:rgba(247,240,223,0.78); line-height:1.7;">Reach out on whichever you check first — call, message, or DM. We'll confirm the flavour, size, and pickup or delivery date in Coonoor and around the Nilgiris.</p>
+        <div class="note-box">
+          <p><b>Good to know:</b> Every cake is made to order. Please reach out at least PLACEHOLDER (e.g. "48 hours") in advance for custom cakes, and a little earlier for larger orders or weekends.</p>
+        </div>
+      </div>
+      <div class="channels">
+        <a href="tel:+910000000000" class="channel">
+          <div class="c-icon">☎</div>
+          <div class="c-body">
+            <div class="c-label">Call</div>
+            <div class="c-value">+91 PLACEHOLDER-NUMBER</div>
+          </div>
+          <div class="c-arrow">→</div>
+        </a>
+        <a href="https://wa.me/910000000000" class="channel">
+          <div class="c-icon">💬</div>
+          <div class="c-body">
+            <div class="c-label">WhatsApp</div>
+            <div class="c-value">+91 PLACEHOLDER-NUMBER</div>
+          </div>
+          <div class="c-arrow">→</div>
+        </a>
+        <a href="mailto:hello@placeholder.com" class="channel">
+          <div class="c-icon">✉</div>
+          <div class="c-body">
+            <div class="c-label">Email</div>
+            <div class="c-value">hello@PLACEHOLDER.com</div>
+          </div>
+          <div class="c-arrow">→</div>
+        </a>
+        <a href="https://instagram.com/PLACEHOLDER" class="channel">
+          <div class="c-icon">@</div>
+          <div class="c-body">
+            <div class="c-label">Instagram DM</div>
+            <div class="c-value">@PLACEHOLDER_HANDLE</div>
+          </div>
+          <div class="c-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Sree Bakes <span class="place">Coonoor, The Nilgiris</span></div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Menu</h5>
+          <a href="#menu">Naturally Sweetened</a>
+          <a href="#menu">Classic Favourites</a>
+        </div>
+        <div class="footer-col">
+          <h5>Bakery</h5>
+          <a href="#story">Our Story</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="footer-col">
+          <h5>Reach Us</h5>
+          <p>+91 PLACEHOLDER-NUMBER</p>
+          <p>hello@PLACEHOLDER.com</p>
+          <p>@PLACEHOLDER_HANDLE</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sree Bakes, Coonoor.</span>
+      <span>Made to order, every time.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
